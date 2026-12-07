@@ -5,7 +5,7 @@ import {Entities} from "./entities/entities.js"
 import {i8, vec3} from "./components/schema.js"
 import {asComponents} from "./components/types.js"
 
-const iterations = 10
+const iterations = 100
 const population = 10_000
 
 const entities = new Entities(asComponents({
