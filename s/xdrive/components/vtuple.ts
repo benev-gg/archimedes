@@ -1,5 +1,5 @@
 
-import {Mem} from "./utils/mem.js"
+import {Mem} from "../common/mem.js"
 import {makeId} from "../../entities/make-id.js"
 import {littleEndian} from "./utils/little-endian.js"
 import {isFixedComponent} from "./utils/is-component.js"

@@ -1,5 +1,5 @@
 
-import {Mem} from "./utils/mem.js"
+import {Mem} from "../common/mem.js"
 import type {Id} from "../../types.js"
 
 export type FixedComponent<Value = any> = Readonly<{
