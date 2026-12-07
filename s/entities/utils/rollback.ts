@@ -6,13 +6,14 @@ import {OnBeforeChange} from "./before-change.js"
 export function startRecordingRollback(
 		entities: Entities<any>,
 		onBeforeChange: OnBeforeChange,
+		snapshot: (id: EntityId) => Partial<Entity<any>> | undefined,
 	) {
 
 	const oldies = new Map<EntityId, Partial<Entity<any>> | undefined>()
 
 	const cancel = onBeforeChange(id => {
 		if (!oldies.has(id))
-			oldies.set(id, entities.get(id))
+			oldies.set(id, snapshot(id))
 	})
 
 	return {

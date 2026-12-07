@@ -21,8 +21,12 @@ export type Selected<C extends Components, N extends keyof C> = (
 		& Partial<Entity<C>>
 )
 
+export type EntityEntry<C extends Components = any> = (
+	readonly [id: EntityId, entity: Partial<Entity<C>>]
+)
+
 export type SelectedEntry<C extends Components, N extends keyof C> = (
-	[id: EntityId, values: Selected<C, N>]
+	readonly [id: EntityId, values: Selected<C, N>]
 )
 
 export type Patch<C extends Components> = {
