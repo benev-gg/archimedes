@@ -8,9 +8,9 @@ import {Components} from "../components/types.js"
 import {storeLoad, storeSave} from "./store/save.js"
 import {startRecordingRollback} from "./utils/rollback.js"
 import {makeOnBeforeChange} from "./utils/before-change.js"
-import {Entity, EntityId, Patch, Selected} from "./types.js"
+import {Entity, EntityEntry, EntityId, Patch, Selected} from "./types.js"
 import {applyChanges, Changes, startRecordingChanges} from "./store/changes.js"
-import {storeCreateEntity, storeDeleteEntity, storeDeleteValue, storeGetValues, storeWriteValue} from "./store/fns.js"
+import {storeCreateEntity, storeDeleteEntity, storeDeleteValue, storeGetValue, storeGetValues, storeWriteValue} from "./store/fns.js"
 
 export type EntitiesReadonly<C extends Components = any> = Omit<Entities<C>, (
 	| "clear"
@@ -25,6 +25,7 @@ export type EntitiesReadonly<C extends Components = any> = Omit<Entities<C>, (
 
 export class Entities<C extends Components> {
 	#store
+	#tuples = new Map<EntityId, EntityEntry<C>>()
 	#selector = new Selector<C>(this)
 	#onBeforeChange = makeOnBeforeChange()
 
@@ -44,9 +45,8 @@ export class Entities<C extends Components> {
 		return this.#store.version
 	}
 
-	get(id: EntityId) {
-		const values = storeGetValues(this.#store, id)
-		return values as Partial<Entity<C>> | undefined
+	get(id: EntityId): Partial<Entity<C>> | undefined {
+		return this.#tuples.get(id)?.[1]
 	}
 
 	got(id: EntityId) {
@@ -56,6 +56,7 @@ export class Entities<C extends Components> {
 	delete(id: EntityId) {
 		this.#onBeforeChange.publish(id)
 		this.#selector.entityGone(id)
+		this.#tuples.delete(id)
 		return storeDeleteEntity(this.#store, id)
 	}
 
@@ -82,25 +83,59 @@ export class Entities<C extends Components> {
 				storeWriteValue(this.#store, id, code, value)
 		}
 
-		this.#selector.entityChanged(id, this.got(id))
+		let tuple = this.#tuples.get(id)
+		const decoded = got(storeGetValues(this.#store, id)) as Partial<Entity<C>>
+
+		if (tuple) {
+			const entity = tuple[1]
+			for (const name of Object.keys(entity))
+				if (!Object.hasOwn(decoded, name))
+					delete entity[name as keyof C]
+
+			Object.assign(entity, decoded)
+		}
+		else {
+			tuple = [id, decoded]
+			this.#tuples.set(id, tuple)
+		}
+
+		this.#selector.entityChanged(tuple)
 		return id
 	}
 
 	update(id: EntityId, patch: Patch<C>) {
-		if (!this.#store.addresses.has(id))
-			return false
+		const tuple = this.#tuples.get(id)
+		if (!tuple) return false
+
+		const entity = tuple[1]
+		let membershipChanged = false
 
 		for (const [name, value] of Object.entries(patch)) {
+			const key = name as keyof C
 			const code = this.#store.namecoder.code(name)
+			const existed = Object.hasOwn(entity, name)
+
 			this.#onBeforeChange.publish(id, code)
 
-			if (value === undefined)
+			if (value === undefined) {
 				storeDeleteValue(this.#store, id, code)
-			else
+				delete entity[key]
+
+				if (existed)
+					membershipChanged = true
+			}
+			else {
 				storeWriteValue(this.#store, id, code, value)
+				entity[key] = storeGetValue(this.#store, id, code)
+
+				if (!existed)
+					membershipChanged = true
+			}
 		}
 
-		this.#selector.entityChanged(id, this.got(id))
+		if (membershipChanged)
+			this.#selector.entityChanged(tuple)
+
 		return true
 	}
 
@@ -114,29 +149,28 @@ export class Entities<C extends Components> {
 	}
 
 	get size() {
-		return this.#store.addresses.size
+		return this.#tuples.size
 	}
 
 	has(id: EntityId) {
-		return this.#store.addresses.has(id)
+		return this.#tuples.has(id)
 	}
 
-	*keys() {
-		yield* this.#store.addresses.keys()
+	keys() {
+		return this.#tuples.keys()
 	}
 
 	*values() {
-		for (const id of this.#store.addresses.keys())
-			yield got(this.get(id))
+		for (const [, entity] of this.#tuples.values())
+			yield entity as Partial<Entity<C>>
 	}
 
-	*entries() {
-		for (const id of this.#store.addresses.keys())
-			yield [id, got(this.get(id))] as [EntityId, Partial<Entity<C>>]
+	entries(): IterableIterator<EntityEntry<C>> {
+		return this.#tuples.values()
 	}
 
-	*[Symbol.iterator]() {
-		yield* this.entries()
+	[Symbol.iterator]() {
+		return this.entries()
 	}
 
 	save() {
@@ -164,7 +198,11 @@ export class Entities<C extends Components> {
 	}
 
 	startRecordingRollback() {
-		return startRecordingRollback(this, this.#onBeforeChange)
+		return startRecordingRollback(
+			this,
+			this.#onBeforeChange,
+			id => storeGetValues(this.#store, id),
+		)
 	}
 
 	startRecordingChanges() {
@@ -185,6 +223,13 @@ export class Entities<C extends Components> {
 			this.#onBeforeChange.publish(id)
 
 		this.#store = store
+		this.#tuples.clear()
+
+		for (const id of store.addresses.keys()) {
+			const entity = got(storeGetValues(store, id)) as EntityEntry<C>[1]
+			this.#tuples.set(id, [id, entity])
+		}
+
 		this.#selector.rebuild()
 	}
 }

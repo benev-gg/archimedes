@@ -16,6 +16,11 @@ export type Entity<C extends Components = any> = Readonly<{
 	[K in keyof C]: EntityValue<C[K]>
 }>
 
+export type EntityEntry<C extends Components = any> = readonly [
+	id: EntityId,
+	entity: Partial<Entity<C>>,
+]
+
 export type Selected<C extends Components, N extends keyof C> = (
 	Pick<Entity<C>, N>
 		& Partial<Entity<C>>

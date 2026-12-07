@@ -2,27 +2,28 @@
 import {guarantee} from "@e280/stz"
 import type {Entities} from "../entities.js"
 import {Components} from "../../components/types.js"
-import {Entity, EntityId, SelectedEntry} from "../types.js"
+import {EntityEntry, EntityId, SelectedEntry} from "../types.js"
 
 type QueryKey = string
 
 type Query<C extends Components> = {
 	names: Set<keyof C>
-	results: Map<EntityId, Partial<Entity<C>>>
+	results: Map<EntityId, EntityEntry<C>>
 }
 
 function queryKey(names: string[]) {
 	return JSON.stringify(names)
 }
 
-function updateQuery(query: Query<any>, id: EntityId, values: Record<string, any>) {
+function updateQuery(query: Query<any>, entry: EntityEntry) {
+	const [id, values] = entry
 	for (const name of query.names) {
 		if (!Object.hasOwn(values, name)) {
 			query.results.delete(id)
 			return
 		}
 	}
-	query.results.set(id, values)
+	query.results.set(id, entry)
 }
 
 export class Selector<C extends Components> {
@@ -30,9 +31,9 @@ export class Selector<C extends Components> {
 
 	constructor(private entities: Entities<C>) {}
 
-	entityChanged(id: EntityId, values: Partial<Entity<C>>) {
+	entityChanged(entry: EntityEntry<C>) {
 		for (const query of this.#index.values())
-			updateQuery(query, id, values)
+			updateQuery(query, entry)
 	}
 
 	entityGone(id: EntityId) {
@@ -44,8 +45,8 @@ export class Selector<C extends Components> {
 		for (const query of this.#index.values()) {
 			query.results.clear()
 
-			for (const [id, values] of this.entities)
-				updateQuery(query, id, values)
+			for (const entry of this.entities)
+				updateQuery(query, entry)
 		}
 	}
 
@@ -55,14 +56,14 @@ export class Selector<C extends Components> {
 				names: new Set(names),
 				results: new Map(),
 			}
-			for (const [id, values] of this.entities)
-				updateQuery(query, id, values)
+			for (const entry of this.entities)
+				updateQuery(query, entry)
 			return query
 		})
 	}
 
 	select<N extends keyof C>(...names: N[]) {
-		return [...this.#query(names).results.entries()] as SelectedEntry<C, N>[]
+		return [...this.#query(names).results.values()] as SelectedEntry<C, N>[]
 	}
 
 	first<N extends keyof C>(...names: N[]): SelectedEntry<C, N> | undefined {
