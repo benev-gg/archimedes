@@ -1,6 +1,5 @@
 
-import {hex, Json} from "@e280/stz"
-import {tuple} from "./tuple.js"
+import {hex} from "@e280/stz"
 import {Id} from "../../types.js"
 import {asComponent} from "./types.js"
 import {littleEndian} from "./utils/little-endian.js"
@@ -88,39 +87,4 @@ export const bigi64 = asComponent<bigint>({
 	write: ({data, offset}, x) => data.setBigInt64(offset, x, littleEndian),
 	read: ({data, offset}) => data.getBigInt64(offset, littleEndian),
 })
-
-export const vec2 = tuple(f32, f32)
-export const vec3 = tuple(f32, f32, f32)
-export const vec4 = tuple(f32, f32, f32, f32)
-
-export const dvec2 = tuple(f64, f64)
-export const dvec3 = tuple(f64, f64, f64)
-export const dvec4 = tuple(f64, f64, f64, f64)
-
-export const bytes = ({
-		copy = true,
-		version = "764108dd23a178f50721e5d0aae20492",
-	}: {
-		copy?: boolean
-		version?: string
-	} = {}) =>
-	asComponent<Uint8Array>({
-		version,
-		encode: value => copy ? new Uint8Array(value) : value,
-		decode: bytes => copy ? new Uint8Array(bytes) : bytes,
-	})
-
-export const json = (() => {
-	const textEncoder = new TextEncoder()
-	const textDecoder = new TextDecoder()
-	return <X extends Json = Json>({
-			version = "70ff6e2383fafeb83e54350349ab2818",
-		}: {
-			version?: string
-		} = {}) => asComponent<X>({
-		version,
-		encode: value => textEncoder.encode(JSON.stringify(value)),
-		decode: bytes => JSON.parse(textDecoder.decode(bytes)),
-	})
-})()
 
