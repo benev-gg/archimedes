@@ -1,5 +1,5 @@
 
-import {dataViewFrom as dv, hex} from "@e280/stz"
+import {dataView as dv, hex} from "@e280/stz"
 import {endian} from "../consts.js"
 import {asComponent} from "./types.js"
 import type {Id, Json} from "../types.js"

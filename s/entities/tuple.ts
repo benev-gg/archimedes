@@ -1,5 +1,5 @@
 
-import {dataViewFrom} from "@e280/stz"
+import {dataView} from "@e280/stz"
 import {makeId} from "./make-id.js"
 import {endian} from "../consts.js"
 import {EntityValue} from "./types.js"
@@ -90,7 +90,7 @@ export function vtuple<const C extends Component[]>(
 					const payload = component.encode(value)
 					const bytes = new Uint8Array(4 + payload.length)
 
-					dataViewFrom(bytes).setUint32(0, payload.length, endian)
+					dataView(bytes).setUint32(0, payload.length, endian)
 					bytes.set(payload, 4)
 
 					parts.push(bytes)
@@ -124,7 +124,7 @@ export function vtuple<const C extends Component[]>(
 					offset = end
 				}
 				else {
-					const length = dataViewFrom(
+					const length = dataView(
 						bytes.subarray(offset, offset + 4),
 					).getUint32(0, endian)
 

@@ -1,5 +1,5 @@
 
-import {bytes, dataViewFrom} from "@e280/stz"
+import {bytes, dataView} from "@e280/stz"
 import {endian} from "../../consts.js"
 
 export class BinWriter {
@@ -18,14 +18,14 @@ export class BinWriter {
 	u16(value: number) {
 		checkUint(value, 0xffff)
 		const data = new Uint8Array(2)
-		dataViewFrom(data).setUint16(0, value, endian)
+		dataView(data).setUint16(0, value, endian)
 		return this.bytes(data)
 	}
 
 	u32(value: number) {
 		checkUint(value, 0xffffffff)
 		const data = new Uint8Array(4)
-		dataViewFrom(data).setUint32(0, value, endian)
+		dataView(data).setUint32(0, value, endian)
 		return this.bytes(data)
 	}
 
@@ -60,11 +60,11 @@ export class BinReader {
 	}
 
 	u16() {
-		return dataViewFrom(this.bytes(2)).getUint16(0, endian)
+		return dataView(this.bytes(2)).getUint16(0, endian)
 	}
 
 	u32() {
-		return dataViewFrom(this.bytes(4)).getUint32(0, endian)
+		return dataView(this.bytes(4)).getUint32(0, endian)
 	}
 }
 
