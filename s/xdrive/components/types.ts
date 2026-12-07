@@ -12,7 +12,7 @@ export type FixedComponent<Value = any> = Readonly<{
 export type VariableComponent<Value = any> = Readonly<{
 	version: Id
 	encode: (value: Value) => Uint8Array
-	decode: (mem: Mem) => Value
+	decode: (bytes: Uint8Array) => Value
 }>
 
 export type Component<Value = any> =

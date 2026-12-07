@@ -1,6 +1,7 @@
 
 export type Id = string
 
+/** @deprecate use Json from stz instead. */
 export type Json =
 	| null
 	| boolean
