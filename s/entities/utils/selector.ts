@@ -67,7 +67,7 @@ export class Selector<C extends Components> {
 	}
 
 	first<N extends keyof C>(...names: N[]): SelectedEntry<C, N> | undefined {
-		const iterator = this.#query(names).results.entries()
+		const iterator = this.#query(names).results.values()
 		const first = iterator.next()
 		return first.done
 			? undefined
