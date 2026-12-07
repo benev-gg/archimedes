@@ -1,0 +1,31 @@
+
+import {Mem} from "./utils/mem.js"
+import type {Id} from "../../types.js"
+
+export type FixedComponent<Value = any> = Readonly<{
+	version: Id
+	size: number
+	write: (mem: Mem, value: Value) => void
+	read: (mem: Mem) => Value
+}>
+
+export type VariableComponent<Value = any> = Readonly<{
+	version: Id
+	encode: (value: Value) => Uint8Array
+	decode: (mem: Mem) => Value
+}>
+
+export type Component<Value = any> =
+	| FixedComponent<Value>
+	| VariableComponent<Value>
+
+export type Components = {[key: string]: Component<any>}
+
+export function asComponent<V>(c: FixedComponent<V>): FixedComponent<V>
+export function asComponent<V>(c: VariableComponent<V>): VariableComponent<V>
+export function asComponent<V>(c: Component<V>): Component<V> {
+	return Object.freeze(c)
+}
+
+export const asComponents = <C extends Components>(c: C) => Object.freeze(c)
+
