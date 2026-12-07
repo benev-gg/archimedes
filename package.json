@@ -12,7 +12,12 @@
 	"scripts": {
 		"build": "rm -rf x && mkdir x && tsc",
 		"dev": "octo 'node --watch x/test.js' 'tsc -w'",
+		"oldie": "npm run build -s && node x/xlab/oldie.js",
 		"baseline": "npm run build -s && node x/xlab/baseline.js",
+		"b1": "npm run build -s && node x/xlab/b1.js",
+		"b2": "npm run build -s && node x/xlab/b2.js",
+		"b3": "npm run build -s && node x/xlab/b3.js",
+		"b4": "npm run build -s && node x/xlab/b4.js",
 		"bench": "npm run build -s && perf stat -d -- /usr/bin/time -v node x/bench.js",
 		"profile": "npm run build && node --cpu-prof --cpu-prof-name=temp/bench.cpuprofile x/bench.js",
 		"test": "node x/test.js",
