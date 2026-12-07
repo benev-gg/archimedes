@@ -1,7 +1,7 @@
 
-import {dataView, txt} from "@e280/stz"
 import {blake3} from "@awasm/noble"
-import {endian} from "../../consts.js"
+import {dataView, txt} from "@e280/stz"
+import {endian} from "./endian.js"
 
 enum EntropyType {String, Number, Bytes}
 

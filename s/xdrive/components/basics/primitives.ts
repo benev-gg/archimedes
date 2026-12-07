@@ -2,7 +2,8 @@
 import {hex} from "@e280/stz"
 import {Id} from "../../../types.js"
 import {asComponent} from "../types.js"
-import {endian} from "../../common/little-endian.js"
+import {endian} from "../../common/endian.js"
+import {assertLength} from "../../common/assert-length.js"
 
 export const bool = asComponent<boolean>({
 	version: "abbf2bd9163054c5b0f3819b33041476",
@@ -15,7 +16,7 @@ export const id = asComponent<Id>({
 	version: "3f06f73563d2a4d529ce8e7337a744ee",
 	size: 16,
 	read: ({bytes, offset}) => hex(bytes.subarray(offset, offset + 16)),
-	write: ({bytes, offset}, value) => bytes.set(hex.toBytes(value), offset),
+	write: ({bytes, offset}, value) => bytes.set(assertLength(16, hex.toBytes(value)), offset),
 })
 
 export const u8 = asComponent<number>({
