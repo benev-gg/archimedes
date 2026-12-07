@@ -1,8 +1,8 @@
 
 import {hex} from "@e280/stz"
-import {Id} from "../../types.js"
-import {asComponent} from "./types.js"
-import {endian} from "../common/little-endian.js"
+import {Id} from "../../../types.js"
+import {asComponent} from "../types.js"
+import {endian} from "../../common/little-endian.js"
 
 export const bool = asComponent<boolean>({
 	version: "abbf2bd9163054c5b0f3819b33041476",

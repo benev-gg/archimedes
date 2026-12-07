@@ -1,9 +1,9 @@
 
-import {Mem} from "../common/mem.js"
-import {makeId} from "../../entities/make-id.js"
-import {endian} from "../common/little-endian.js"
-import {isFixedComponent} from "./utils/is-component.js"
-import {asComponent, type Component, type TupleValues, type VariableComponent} from "./types.js"
+import {Mem} from "../../common/mem.js"
+import {makeId} from "../../../entities/make-id.js"
+import {endian} from "../../common/little-endian.js"
+import {isFixedComponent} from "../utils/is-component.js"
+import {asComponent, type Component, type TupleValues, type VariableComponent} from "../types.js"
 
 export function vtuple<const C extends Component[]>(
 		...components: C

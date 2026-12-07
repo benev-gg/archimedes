@@ -1,5 +1,5 @@
 
-import {tuple} from "./tuple.js"
+import {tuple} from "../helpers/tuple.js"
 import {f32, f64} from "./primitives.js"
 
 export const vec2 = tuple(f32, f32)

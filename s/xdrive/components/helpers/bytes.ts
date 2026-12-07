@@ -1,5 +1,5 @@
 
-import {asComponent} from "./types.js"
+import {asComponent} from "../types.js"
 
 const defaultVersion = "764108dd23a178f50721e5d0aae20492"
 

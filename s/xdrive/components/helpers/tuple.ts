@@ -1,6 +1,6 @@
 
-import {makeId} from "../../entities/make-id.js"
-import {asComponent, type TupleValues, type FixedComponent} from "./types.js"
+import {makeId} from "../../../entities/make-id.js"
+import {asComponent, type TupleValues, type FixedComponent} from "../types.js"
 
 export function tuple<const C extends FixedComponent[]>(
 		...components: C

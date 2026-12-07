@@ -1,6 +1,6 @@
 
 import {Json} from "@e280/stz"
-import {asComponent} from "./types.js"
+import {asComponent} from "../types.js"
 
 const textEncoder = new TextEncoder()
 const textDecoder = new TextDecoder()
