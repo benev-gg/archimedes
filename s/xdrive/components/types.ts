@@ -2,6 +2,8 @@
 import {Mem} from "../common/mem.js"
 import type {Id} from "../../types.js"
 
+export type ComponentId = number
+
 export type FixedComponent<Value = any> = Readonly<{
 	version: Id
 	size: number

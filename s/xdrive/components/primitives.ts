@@ -2,7 +2,7 @@
 import {hex} from "@e280/stz"
 import {Id} from "../../types.js"
 import {asComponent} from "./types.js"
-import {littleEndian} from "./utils/little-endian.js"
+import {endian} from "../common/little-endian.js"
 
 export const bool = asComponent<boolean>({
 	version: "abbf2bd9163054c5b0f3819b33041476",
@@ -28,15 +28,15 @@ export const u8 = asComponent<number>({
 export const u16 = asComponent<number>({
 	version: "2f5924fae4c7604a6f2b79d8ac735327",
 	size: 2,
-	write: ({data, offset}, x) => data.setUint16(offset, x, littleEndian),
-	read: ({data, offset}) => data.getUint16(offset, littleEndian),
+	write: ({data, offset}, x) => data.setUint16(offset, x, endian),
+	read: ({data, offset}) => data.getUint16(offset, endian),
 })
 
 export const u32 = asComponent<number>({
 	version: "3a2027117722ad4220f0b2082d21a711",
 	size: 4,
-	write: ({data, offset}, x) => data.setUint32(offset, x, littleEndian),
-	read: ({data, offset}) => data.getUint32(offset, littleEndian),
+	write: ({data, offset}, x) => data.setUint32(offset, x, endian),
+	read: ({data, offset}) => data.getUint32(offset, endian),
 })
 
 export const i8 = asComponent<number>({
@@ -49,42 +49,42 @@ export const i8 = asComponent<number>({
 export const i16 = asComponent<number>({
 	version: "569187b062a88366cee61e7ff0b2248d",
 	size: 2,
-	write: ({data, offset}, x) => data.setInt16(offset, x, littleEndian),
-	read: ({data, offset}) => data.getInt16(offset, littleEndian),
+	write: ({data, offset}, x) => data.setInt16(offset, x, endian),
+	read: ({data, offset}) => data.getInt16(offset, endian),
 })
 
 export const i32 = asComponent<number>({
 	version: "fac7a25850a9c7e05f83e1f9d6ee217b",
 	size: 4,
-	write: ({data, offset}, x) => data.setInt32(offset, x, littleEndian),
-	read: ({data, offset}) => data.getInt32(offset, littleEndian),
+	write: ({data, offset}, x) => data.setInt32(offset, x, endian),
+	read: ({data, offset}) => data.getInt32(offset, endian),
 })
 
 export const f32 = asComponent<number>({
 	version: "bb09fe9a6b36f6f2b843476eece5e7ec",
 	size: 4,
-	write: ({data, offset}, x) => data.setFloat32(offset, x, littleEndian),
-	read: ({data, offset}) => data.getFloat32(offset, littleEndian),
+	write: ({data, offset}, x) => data.setFloat32(offset, x, endian),
+	read: ({data, offset}) => data.getFloat32(offset, endian),
 })
 
 export const f64 = asComponent<number>({
 	version: "3d653af09f52a55420b43ad32f12e623",
 	size: 8,
-	write: ({data, offset}, x) => data.setFloat64(offset, x, littleEndian),
-	read: ({data, offset}) => data.getFloat64(offset, littleEndian),
+	write: ({data, offset}, x) => data.setFloat64(offset, x, endian),
+	read: ({data, offset}) => data.getFloat64(offset, endian),
 })
 
 export const bigu64 = asComponent<bigint>({
 	version: "2cbcd33de0587c1a090d7c7b4b2f2e49",
 	size: 8,
-	write: ({data, offset}, x) => data.setBigUint64(offset, x, littleEndian),
-	read: ({data, offset}) => data.getBigUint64(offset, littleEndian),
+	write: ({data, offset}, x) => data.setBigUint64(offset, x, endian),
+	read: ({data, offset}) => data.getBigUint64(offset, endian),
 })
 
 export const bigi64 = asComponent<bigint>({
 	version: "17ec0a6a54a6cfa6aae87b8bfbcaef1f",
 	size: 8,
-	write: ({data, offset}, x) => data.setBigInt64(offset, x, littleEndian),
-	read: ({data, offset}) => data.getBigInt64(offset, littleEndian),
+	write: ({data, offset}, x) => data.setBigInt64(offset, x, endian),
+	read: ({data, offset}) => data.getBigInt64(offset, endian),
 })
 

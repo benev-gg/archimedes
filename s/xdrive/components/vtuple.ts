@@ -1,7 +1,7 @@
 
 import {Mem} from "../common/mem.js"
 import {makeId} from "../../entities/make-id.js"
-import {littleEndian} from "./utils/little-endian.js"
+import {endian} from "../common/little-endian.js"
 import {isFixedComponent} from "./utils/is-component.js"
 import {asComponent, type Component, type TupleValues, type VariableComponent} from "./types.js"
 
@@ -47,7 +47,7 @@ export function vtuple<const C extends Component[]>(
 				}
 				else {
 					const payload = payloads[p++]!
-					mem.data.setUint32(mem.offset, payload.length, littleEndian)
+					mem.data.setUint32(mem.offset, payload.length, endian)
 					mem.offset += 4
 					mem.bytes.set(payload, mem.offset)
 					mem.offset += payload.length
@@ -67,7 +67,7 @@ export function vtuple<const C extends Component[]>(
 					mem.offset += component.size
 				}
 				else {
-					const length = mem.data.getUint32(mem.offset, littleEndian)
+					const length = mem.data.getUint32(mem.offset, endian)
 					mem.offset += 4
 
 					const end = mem.offset + length
