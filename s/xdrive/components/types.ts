@@ -29,3 +29,7 @@ export function asComponent<V>(c: Component<V>): Component<V> {
 
 export const asComponents = <C extends Components>(c: C) => Object.freeze(c)
 
+export type TupleValues<C extends Component[]> = {
+	[K in keyof C]: C[K] extends Component<infer V> ? V : never
+}
+
