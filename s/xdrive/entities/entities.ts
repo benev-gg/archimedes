@@ -61,7 +61,11 @@ export class Entities<C extends Components> {
 	// 	return entity as Entity<C, K>
 	// }
 
-	set<V extends Partial<EntityValues<C>>>(entityId: EntityId, values: V) {
+	set<V extends Partial<EntityValues<C>>>(
+			entityId: EntityId,
+			values: V & Partial<EntityValues<C>>,
+		) {
+
 		let entity = this.#entities.get(entityId)
 
 		if (!entity) {
