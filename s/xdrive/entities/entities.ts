@@ -47,20 +47,6 @@ export class Entities<C extends Components> {
 		return entity as Entity<C, K>
 	}
 
-	// getWith<K extends keyof C>(id: EntityId, ...keys: K[]) {
-	// 	const entity = this.get(id)
-	// 	if (!entity) return undefined
-	//
-	// 	for (const key of keys) {
-	// 		const column = this.#store.getComponentColumn(this.schema.id(key))
-	//
-	// 		if (!column.has(id))
-	// 			return undefined
-	// 	}
-	//
-	// 	return entity as Entity<C, K>
-	// }
-
 	set<V extends Partial<EntityValues<C>>>(
 			entityId: EntityId,
 			values: V & Partial<EntityValues<C>>,
