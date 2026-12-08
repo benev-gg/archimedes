@@ -1,10 +1,11 @@
 
 import {id} from "./id.js"
 import {Id} from "../../types.js"
+import {Entities} from "./entities.js"
 import {Component, Components} from "../components/types.js"
 
 export type EntityId = Id
-// export type ComponentsOf<E> = E extends Entities<infer C> ? C : never
+export type ComponentsOf<E> = E extends Entities<infer C> ? C : never
 
 export type EntityValue<C extends Component<any>> = (
 	C extends Component<infer V>
