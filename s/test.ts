@@ -5,6 +5,7 @@ import {makeId} from "./entities/make-id.js"
 import {asComponents} from "./components/types.js"
 import {tuple, vtuple} from "./entities/tuple.js"
 import {bytes, i8, json, u16, u8, vec3} from "./components/schema.js"
+import xdrive from "./xdrive/test.js"
 
 const setupComponents = () => asComponents({
 	health: i8,
@@ -14,6 +15,8 @@ const setupComponents = () => asComponents({
 })
 
 await run({
+	xdrive,
+
 	"entities": suite({
 		"set/get": test(async() => {
 			const entities = new Entities(setupComponents())

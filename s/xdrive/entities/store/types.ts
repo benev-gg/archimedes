@@ -1,11 +1,11 @@
 
-import {Id} from "../../../types.js"
+import {EntityId} from "../types.js"
 
-export type Column<T> = {
+export type Column<X> = {
 	readonly length: number
-	has(entity: Id): boolean
-	get(entity: Id): T | undefined
-	set(entity: Id, value: T): void
-	remove(entity: Id): void
+	has(entityId: EntityId): boolean
+	get(entityId: EntityId): X | undefined
+	set(entityId: EntityId, value: X): void
+	remove(entityId: EntityId): void
 }
 

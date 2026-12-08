@@ -12,7 +12,7 @@ export const bool = asComponent<boolean>({
 	read: ({bytes, offset}) => (bytes[offset]! !== 0),
 })
 
-export const id = asComponent<Id>({
+export const hex128 = asComponent<Id>({
 	version: "3f06f73563d2a4d529ce8e7337a744ee",
 	size: 16,
 	read: ({bytes, offset}) => hex(bytes.subarray(offset, offset + 16)),

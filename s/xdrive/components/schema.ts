@@ -4,7 +4,7 @@ import {hash} from "../common/hash.js"
 import {ComponentId, Components} from "./types.js"
 import {sortEntries} from "../common/sort-entries.js"
 
-export class Schema<C extends Components> {
+export class Schema<C extends Components = any> {
 	#ids
 	readonly hash
 	readonly sorted
