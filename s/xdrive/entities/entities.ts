@@ -1,8 +1,8 @@
 
 import {Store} from "./store/store.js"
 import {Schema} from "../components/schema.js"
-import {Components} from "../components/types.js"
 import {makeEntityFactory} from "./parts/entity-factory.js"
+import {ComponentId, Components} from "../components/types.js"
 import {Entity, EntityId, EntityValues, PresentKeys} from "./types.js"
 
 export class Entities<C extends Components> {
@@ -30,12 +30,15 @@ export class Entities<C extends Components> {
 		return this.#entities.get(id)
 	}
 
-	getWith<K extends keyof C>(id: EntityId, ...keys: K[]) {
+	getWith<K extends keyof C>(
+		id: EntityId,
+		...componentIds: ComponentId<K>[]
+	) {
 		const entity = this.get(id)
 		if (!entity) return undefined
 
-		for (const key of keys) {
-			const column = this.#store.getComponentColumn(this.schema.id(key))
+		for (const componentId of componentIds) {
+			const column = this.#store.getComponentColumn(componentId)
 
 			if (!column.has(id))
 				return undefined
@@ -44,19 +47,33 @@ export class Entities<C extends Components> {
 		return entity as Entity<C, K>
 	}
 
-	set<V extends Partial<EntityValues<C>>>(id: EntityId, values: V) {
-		let entity = this.#entities.get(id)
+	// getWith<K extends keyof C>(id: EntityId, ...keys: K[]) {
+	// 	const entity = this.get(id)
+	// 	if (!entity) return undefined
+	//
+	// 	for (const key of keys) {
+	// 		const column = this.#store.getComponentColumn(this.schema.id(key))
+	//
+	// 		if (!column.has(id))
+	// 			return undefined
+	// 	}
+	//
+	// 	return entity as Entity<C, K>
+	// }
+
+	set<V extends Partial<EntityValues<C>>>(entityId: EntityId, values: V) {
+		let entity = this.#entities.get(entityId)
 
 		if (!entity) {
-			entity = this.#factory(id)
-			this.#entities.set(id, entity)
+			entity = this.#factory(entityId)
+			this.#entities.set(entityId, entity)
 		}
 		else {
-			for (const key of Object.keys(this.components)) {
+			for (const [componentId, key] of this.schema.keys.entries()) {
 				if (!Object.hasOwn(values, key) || values[key] === undefined)
 					this.#store
-						.getComponentColumn(this.schema.id(key))
-						.remove(id)
+						.getComponentColumn(componentId)
+						.remove(entityId)
 			}
 		}
 
@@ -64,15 +81,10 @@ export class Entities<C extends Components> {
 		return entity as Entity<C, PresentKeys<V> & keyof C>
 	}
 
-	delete(id: EntityId) {
-		if (!this.#entities.delete(id))
+	delete(entityId: EntityId) {
+		if (!this.#entities.delete(entityId))
 			return false
-
-		for (const key of Object.keys(this.components))
-			this.#store
-				.getComponentColumn(this.schema.id(key))
-				.remove(id)
-
+		this.#store.deleteFromAllColumns(entityId)
 		return true
 	}
 

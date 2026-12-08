@@ -80,11 +80,12 @@ export default suite.only({
 
 	"getWith": test(async() => {
 		const entities = new Entities(setupComponents())
+		const c = entities.schema.ids
 		const e = entities.set(makeId(), {health: 0})
-		expect(entities.getWith(e[id], "health")).is(e)
-		expect(entities.getWith(e[id], "position")).is(undefined)
+		expect(entities.getWith(e[id], c.health)).is(e)
+		expect(entities.getWith(e[id], c.position)).is(undefined)
 		e.position = [1, 2, 3]
-		expect(entities.getWith(e[id], "health", "position")).is(e)
+		expect(entities.getWith(e[id], c.health, c.position)).is(e)
 	}),
 
 	"variable components": test(async() => {

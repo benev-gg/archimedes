@@ -1,5 +1,6 @@
 
 import {Column} from "./types.js"
+import {EntityId} from "../types.js"
 import {Schema} from "../../components/schema.js"
 import {FixedColumn} from "./parts/fixed-column.js"
 import {VariableColumn} from "./parts/variable-column.js"
@@ -9,15 +10,20 @@ export class Store {
 	#columns
 
 	constructor(schema: Schema<any>) {
-		this.#columns = schema.sorted.map(component => (
+		this.#columns = schema.codecs.map(component => (
 			isFixedComponent(component)
 				? new FixedColumn(component)
 				: new VariableColumn(component)
 		))
 	}
 
-	getComponentColumn<X = any>(id: number) {
-		return this.#columns[id] as Column<X>
+	getComponentColumn<X = any>(componentId: number) {
+		return this.#columns[componentId] as Column<X>
+	}
+
+	deleteFromAllColumns(entityId: EntityId) {
+		for (const column of this.#columns)
+			column.remove(entityId)
 	}
 }
 

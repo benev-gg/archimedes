@@ -8,8 +8,8 @@ import {Components} from "../../components/types.js"
 export function makeEntityFactory<C extends Components>(schema: Schema<C>, store: Store) {
 	const prototype = {}
 
-	for (const key of Object.keys(schema.components)) {
-		const column = store.getComponentColumn(schema.id(key))
+	for (const [componentId, key] of schema.keys.entries()) {
+		const column = store.getComponentColumn(componentId)
 
 		Object.defineProperty(prototype, key, {
 			enumerable: true,

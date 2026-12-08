@@ -2,7 +2,11 @@
 import {Mem} from "../common/mem.js"
 import type {Id} from "../../types.js"
 
-export type ComponentId = number
+// export type ComponentId = number
+declare const componentKey: unique symbol
+
+export type ComponentId<K extends PropertyKey = PropertyKey> =
+	number & {readonly [componentKey]: K}
 
 export type FixedComponent<Value = any> = Readonly<{
 	version: Id
