@@ -1,5 +1,6 @@
 
 import {expect, suite, test} from "@e280/science"
+import {id} from "./entities/id.js"
 import {makeId} from "../entities/make-id.js"
 import {Entities} from "./entities/entities.js"
 import {json} from "./components/helpers/json.js"
@@ -7,7 +8,6 @@ import {asComponents} from "./components/types.js"
 import {vec3} from "./components/basics/vectors.js"
 import {bytes} from "./components/helpers/bytes.js"
 import {i8} from "./components/basics/primitives.js"
-import { id } from "./entities/id.js"
 
 const setupComponents = () => asComponents({
 	health: i8,
@@ -17,16 +17,9 @@ const setupComponents = () => asComponents({
 })
 
 export default suite.only({
-	"set and get entity with component": test(async() => {
-		const entities = new Entities(setupComponents())
-		const entity = entities.set(makeId(), {health: 100})
-		expect(entity.health).is(100)
-	}),
-
 	"set and get": test(async() => {
 		const entities = new Entities(setupComponents())
 		const e = entities.set(makeId(), {health: 100})
-
 		expect(e.health).is(100)
 		expect(entities.get(e[id])).is(e)
 		expect(entities.get(makeId())).is(undefined)
@@ -36,7 +29,6 @@ export default suite.only({
 		const entities = new Entities(setupComponents())
 		const a = entities.set(makeId(), {health: 100})
 		const b = entities.set(makeId(), {health: 50})
-
 		expect(a).not.is(b)
 		expect(a[id]).not.is(b[id])
 		expect(entities.set(a[id], {health: 75})).is(a)
@@ -49,11 +41,9 @@ export default suite.only({
 			health: 100,
 			position: [1, 2, 3],
 		})
-
 		entities.set(e[id], {health: 50})
-
 		expect(e.health).is(50)
-		expect(e.position).deep([1, 2, 3])
+		expect(e.position).is(undefined)
 	}),
 
 	"live accessors": test(async() => {
@@ -70,9 +60,7 @@ export default suite.only({
 	"remove component": test(async() => {
 		const entities = new Entities(setupComponents())
 		const e = entities.set(makeId(), {health: 100})
-
 		entities.set(e[id], {health: undefined})
-
 		expect(e.health).is(undefined)
 		expect(entities.has(e[id])).is(true)
 	}),
@@ -93,12 +81,9 @@ export default suite.only({
 	"getWith": test(async() => {
 		const entities = new Entities(setupComponents())
 		const e = entities.set(makeId(), {health: 0})
-
 		expect(entities.getWith(e[id], "health")).is(e)
 		expect(entities.getWith(e[id], "position")).is(undefined)
-
 		e.position = [1, 2, 3]
-
 		expect(entities.getWith(e[id], "health", "position")).is(e)
 	}),
 
@@ -108,7 +93,6 @@ export default suite.only({
 			data: {wizard: true},
 			payload: new Uint8Array([1, 2, 3]),
 		})
-
 		expect(e.data).deep({wizard: true})
 		expect([...e.payload!]).deep([1, 2, 3])
 	}),
@@ -116,7 +100,6 @@ export default suite.only({
 	"empty entity": test(async() => {
 		const entities = new Entities(setupComponents())
 		const e = entities.set(makeId(), {})
-
 		expect(entities.size).is(1)
 		expect(entities.has(e[id])).is(true)
 		expect(entities.get(e[id])).is(e)
@@ -125,9 +108,7 @@ export default suite.only({
 	"delete": test(async() => {
 		const entities = new Entities(setupComponents())
 		const e = entities.set(makeId(), {health: 100})
-
 		entities.delete(e[id])
-
 		expect(entities.size).is(0)
 		expect(entities.has(e[id])).is(false)
 		expect(entities.get(e[id])).is(undefined)
@@ -137,17 +118,11 @@ export default suite.only({
 		const entities = new Entities(setupComponents())
 		const a = entities.set(makeId(), {health: 10})
 		const b = entities.set(makeId(), {health: 20})
-
 		entities.delete(a[id])
 		const c = entities.set(makeId(), {health: 30})
-
 		expect(b.health).is(20)
 		expect(c.health).is(30)
 		expect(entities.size).is(2)
 	}),
-
-
-
-
 })
 

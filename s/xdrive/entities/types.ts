@@ -24,9 +24,9 @@ export type Entity<
 	C extends Components,
 	K extends keyof C = never,
 > = Identifiable & {
-	[P in keyof C]?: EntityValue<C[P]>
+	-readonly [P in keyof C]?: EntityValue<C[P]>
 } & {
-	[P in K]-?: EntityValue<C[P]>
+	-readonly [P in K]-?: EntityValue<C[P]>
 }
 
 export type Selected<C extends Components, N extends keyof C> = (
@@ -45,4 +45,8 @@ export type SelectedEntry<C extends Components, N extends keyof C> = (
 export type Patch<C extends Components> = {
 	[K in keyof C]?: Entity<C>[K] | undefined
 }
+
+export type PresentKeys<V> = {
+	[K in keyof V]-?: undefined extends V[K] ? never : K
+}[keyof V]
 

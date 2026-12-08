@@ -1,14 +1,14 @@
 
 import {Store} from "./store/store.js"
-import {Entity, EntityId, EntityValues} from "./types.js"
 import {Schema} from "../components/schema.js"
 import {Components} from "../components/types.js"
 import {makeEntityFactory} from "./parts/entity-factory.js"
+import {Entity, EntityId, EntityValues, PresentKeys} from "./types.js"
 
 export class Entities<C extends Components> {
 	#store
 	#factory
-	#entities = new Map<EntityId, Partial<Entity<C>>>()
+	#entities = new Map<EntityId, Entity<C>>()
 
 	readonly schema
 
@@ -44,7 +44,7 @@ export class Entities<C extends Components> {
 		return entity as Entity<C, K>
 	}
 
-	set(id: EntityId, values: Partial<EntityValues<C>>) {
+	set<V extends Partial<EntityValues<C>>>(id: EntityId, values: V) {
 		let entity = this.#entities.get(id)
 
 		if (!entity) {
@@ -61,7 +61,7 @@ export class Entities<C extends Components> {
 		}
 
 		Object.assign(entity, values)
-		return entity
+		return entity as Entity<C, PresentKeys<V> & keyof C>
 	}
 
 	delete(id: EntityId) {

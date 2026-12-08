@@ -5,7 +5,7 @@ import {Entity, EntityId} from "../types.js"
 import {Schema} from "../../components/schema.js"
 import {Components} from "../../components/types.js"
 
-export function makeEntityFactory<C extends Components>(schema: Schema, store: Store) {
+export function makeEntityFactory<C extends Components>(schema: Schema<C>, store: Store) {
 	const prototype = {}
 
 	for (const key of Object.keys(schema.components)) {
